@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shiva Boddu — Senior Data Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f6f2;
+    --bg-off: #eeece5;
+    --bg-card: #ffffff;
+    --ink: #111110;
+    --ink-2: #3d3c38;
+    --ink-3: #7a7870;
+    --ink-4: #b0ada4;
+    --rule: #e0ddd6;
+    --sans: 'Inter', sans-serif;
+    --serif: 'DM Serif Display', serif;
+    --mono: 'JetBrains Mono', monospace;
+    --green: #2d7a3a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 3.5rem;
+    background: rgba(247,246,242,0.93);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-logo { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.78rem; color: var(--ink-3); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; transition: color 0.15s; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta { font-size: 0.78rem; color: var(--bg); background: var(--ink); padding: 0.5rem 1.25rem; text-decoration: none; font-weight: 500; letter-spacing: 0.04em; transition: opacity 0.15s; }
+  .nav-cta:hover { opacity: 0.78; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 8rem 3.5rem 5rem;
+    gap: 4rem;
+  }
+
+  .hero-left { display: flex; flex-direction: column; gap: 0; }
+
+  .hero-photo-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-avatar-wrap {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+  }
+
+  .hero-avatar-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border: 1px solid var(--rule);
+    pointer-events: none;
+  }
+
+  .hero-avatar {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hero-avatar-placeholder {
+    width: 90px;
+    height: 90px;
+    background: var(--bg-off);
+    border: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    color: var(--ink-4);
+    font-size: 0.6rem;
+    font-family: var(--mono);
+    text-align: center;
+    padding: 0.5rem;
+    line-height: 1.4;
+  }
+
+  .hero-id { }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    font-family: var(--mono);
+    color: var(--ink-3);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-eyebrow::before { content: ''; width: 20px; height: 1px; background: var(--ink-3); flex-shrink: 0; }
+
+  .hero-name-small {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .hero-avail {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.68rem;
+    font-family: var(--mono);
+    color: var(--green);
+    letter-spacing: 0.07em;
+    margin-top: 0.3rem;
+  }
+
+  .hero-avail-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse-dot 2.2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.6rem, 4.5vw, 4.4rem);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em { font-style: italic; color: var(--ink-2); }
+
+  .hero-sub {
+    font-size: 0.97rem;
+    color: var(--ink-3);
+    line-height: 1.78;
+    max-width: 460px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--rule);
+    flex-wrap: wrap;
+  }
+
+  .hero-stat-num { font-family: var(--serif); font-size: 1.85rem; color: var(--ink); line-height: 1; }
+  .hero-stat-label { font-size: 0.66rem; color: var(--ink-4); margin-top: 0.25rem; letter-spacing: 0.07em; text-transform: uppercase; font-weight: 500; }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--ink); color: var(--bg); padding: 0.8rem 1.75rem; text-decoration: none; font-weight: 500; font-size: 0.85rem; letter-spacing: 0.03em; transition: opacity 0.15s; }
+  .btn-primary:hover { opacity: 0.78; }
+  .btn-secondary { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid var(--rule); color: var(--ink-2); padding: 0.8rem 1.75rem; text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.03em; transition: border-color 0.15s, color 0.15s; }
+  .btn-secondary:hover { border-color: var(--ink); color: var(--ink); }
+
+  /* PIPELINE ANIMATION */
+  .pipeline-canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    overflow: hidden;
+  }
+
+  .pipeline-canvas-wrap canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .pipeline-label {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 0.6rem 1rem;
+    background: rgba(247,246,242,0.9);
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--ink-4);
+    letter-spacing: 0.07em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .pipeline-live {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--green);
+  }
+
+  .pipeline-live-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse-dot 1.5s ease-in-out infinite;
+  }
+
+  /* DIVIDER */
+  .hr { border: none; border-top: 1px solid var(--rule); margin: 0; }
+
+  /* SECTIONS */
+  .section-wrap { max-width: 1200px; margin: 0 auto; padding: 5.5rem 3.5rem; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1rem;
+  }
+
+  .section-eyebrow { font-family: var(--mono); font-size: 0.68rem; color: var(--ink-4); letter-spacing: 0.14em; text-transform: uppercase; flex-shrink: 0; }
+  .section-title { font-family: var(--serif); font-size: 1.85rem; font-weight: 400; color: var(--ink); letter-spacing: -0.01em; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5rem; align-items: start; }
+  .about-text { font-size: 0.97rem; color: var(--ink-2); line-height: 1.85; }
+  .about-text p + p { margin-top: 1.1rem; }
+  .about-highlights { display: flex; flex-direction: column; }
+
+  .highlight-row { display: flex; align-items: baseline; gap: 1.25rem; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+  .highlight-row:first-child { border-top: 1px solid var(--rule); }
+  .highlight-num { font-family: var(--serif); font-size: 1.7rem; color: var(--ink); flex-shrink: 0; min-width: 80px; line-height: 1; }
+  .highlight-desc { font-size: 0.82rem; color: var(--ink-3); line-height: 1.55; }
+
+  /* STACK */
+  .stack-category { margin-bottom: 2.5rem; }
+  .stack-cat-label { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-4); margin-bottom: 0.85rem; }
+  .stack-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .stack-pill { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-2); background: var(--bg-card); border: 1px solid var(--rule); padding: 0.4rem 0.85rem; letter-spacing: 0.03em; transition: border-color 0.15s, color 0.15s; cursor: default; }
+  .stack-pill:hover { border-color: var(--ink); color: var(--ink); }
+
+  /* TIMELINE */
+  .timeline { display: flex; flex-direction: column; }
+  .timeline-item { display: grid; grid-template-columns: 190px 1fr; gap: 3rem; padding: 2.5rem 0; border-bottom: 1px solid var(--rule); }
+  .timeline-item:first-child { border-top: 1px solid var(--rule); }
+  .timeline-company { font-family: var(--serif); font-size: 1.05rem; color: var(--ink); margin-bottom: 0.25rem; }
+  .timeline-date { font-family: var(--mono); font-size: 0.7rem; color: var(--ink-4); letter-spacing: 0.05em; margin-bottom: 0.6rem; }
+  .timeline-tag { display: inline-block; font-size: 0.65rem; font-family: var(--mono); color: var(--ink-3); background: var(--bg-off); border: 1px solid var(--rule); padding: 0.22rem 0.55rem; letter-spacing: 0.04em; }
+  .timeline-role { font-size: 1rem; font-weight: 600; color: var(--ink); margin-bottom: 0.9rem; letter-spacing: -0.01em; }
+  .timeline-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+  .timeline-bullets li { font-size: 0.88rem; color: var(--ink-3); padding-left: 1rem; position: relative; line-height: 1.65; }
+  .timeline-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--ink-4); font-size: 0.7rem; top: 0.18rem; }
+
+  /* CERTS */
+  .certs-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; }
+  .cert-card { background: var(--bg-card); border: 1px solid var(--rule); padding: 1.5rem; display: flex; gap: 1rem; align-items: flex-start; transition: border-color 0.15s; }
+  .cert-card:hover { border-color: var(--ink); }
+  .cert-icon-box { width: 38px; height: 38px; background: var(--bg-off); border: 1px solid var(--rule); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+  .cert-name { font-size: 0.88rem; font-weight: 500; color: var(--ink); line-height: 1.4; margin-bottom: 0.2rem; }
+  .cert-body { font-family: var(--mono); font-size: 0.68rem; color: var(--ink-4); letter-spacing: 0.04em; }
+
+  /* EDUCATION */
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .edu-card { background: var(--bg-card); border: 1px solid var(--rule); padding: 2rem; transition: border-color 0.15s; }
+  .edu-card:hover { border-color: var(--ink); }
+  .edu-degree { font-family: var(--serif); font-size: 1rem; color: var(--ink); margin-bottom: 0.4rem; line-height: 1.3; }
+  .edu-school { font-size: 0.82rem; color: var(--ink-3); margin-bottom: 0.75rem; }
+  .edu-years { font-family: var(--mono); font-size: 0.7rem; color: var(--ink-4); letter-spacing: 0.05em; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .contact-intro { font-size: 0.97rem; color: var(--ink-3); line-height: 1.8; margin-bottom: 2rem; }
+  .contact-links { display: flex; flex-direction: column; }
+  .contact-link { display: flex; align-items: center; gap: 1rem; color: var(--ink-2); text-decoration: none; font-size: 0.88rem; padding: 0.9rem 0; border-bottom: 1px solid var(--rule); transition: color 0.15s; }
+  .contact-link:first-child { border-top: 1px solid var(--rule); }
+  .contact-link:hover { color: var(--ink); }
+  .contact-link-label { font-family: var(--mono); font-size: 0.65rem; color: var(--ink-4); letter-spacing: 0.08em; text-transform: uppercase; min-width: 56px; }
+
+  .open-card { background: var(--ink); padding: 2.5rem; }
+  .open-avail { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.25rem; }
+  .open-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; animation: pulse-dot 2.2s ease-in-out infinite; }
+  .open-avail-text { font-family: var(--mono); font-size: 0.67rem; color: #4ade80; letter-spacing: 0.09em; text-transform: uppercase; }
+  .open-title { font-family: var(--serif); font-size: 1.5rem; color: var(--bg); margin-bottom: 0.75rem; font-weight: 400; line-height: 1.25; }
+  .open-desc { font-size: 0.88rem; color: rgba(247,246,242,0.55); line-height: 1.75; margin-bottom: 1.75rem; }
+  .open-cta { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--bg); color: var(--ink); padding: 0.7rem 1.5rem; font-size: 0.82rem; font-weight: 500; text-decoration: none; letter-spacing: 0.03em; transition: opacity 0.15s; }
+  .open-cta:hover { opacity: 0.82; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--rule); padding: 1.75rem 3.5rem; display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+  .footer-text { font-family: var(--mono); font-size: 0.7rem; color: var(--ink-4); letter-spacing: 0.05em; }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; min-height: auto; gap: 3rem; }
+    .section-wrap { padding: 4rem 1.5rem; }
+    .about-grid, .contact-grid, .edu-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .certs-grid { grid-template-columns: 1fr; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    .section-head { flex-direction: column; gap: 0.35rem; }
+    .pipeline-canvas-wrap { height: 320px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { transition: none; }
+    .hero-avail-dot, .open-dot, .pipeline-live-dot { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Shiva Boddu</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:Shivabdata08@gmail.com" class="nav-cta">Get in touch</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-photo-row">
+      <div class="hero-avatar-wrap">
+        <!-- PHOTO: replace the div below with <img src="your-photo1.jpg" alt="Shiva Boddu" class="hero-avatar"> -->
+        <img src="your-photo1.jpg" alt="Shiva Boddu" class="hero-avatar"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="hero-avatar-placeholder" style="display:none;">
+          <svg viewBox="0 0 24 24" width="28" height="28" stroke="#b0ada4" fill="none" stroke-width="1.2">
+            <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+          Add photo
+        </div>
+      </div>
+      <div class="hero-id">
+        <div class="hero-eyebrow">Senior Data Engineer · Minneapolis, MN</div>
+        <div class="hero-name-small">Shiva Boddu</div>
+        <div class="hero-avail">
+          <div class="hero-avail-dot"></div>
+          Open to roles
+        </div>
+      </div>
+    </div>
+
+    <h1>Building pipelines<br>that don't fail<br><em>at 2am.</em></h1>
+    <p class="hero-sub">I turn messy, high-volume data into reliable infrastructure — in healthcare and fintech, where bad data isn't just inconvenient, it's a compliance problem.</p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">2M+</div>
+        <div class="hero-stat-label">Records daily</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">99.9%</div>
+        <div class="hero-stat-label">Uptime SLA</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">65%</div>
+        <div class="hero-stat-label">Fewer incidents</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">6+</div>
+        <div class="hero-stat-label">Years in prod</div>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#experience" class="btn-primary">View my work ↓</a>
+      <a href="#contact" class="btn-secondary">Let's talk</a>
+    </div>
+  </div>
+
+  <!-- LIVE PIPELINE ANIMATION -->
+  <div>
+    <div class="pipeline-canvas-wrap">
+      <canvas id="pipelineCanvas"></canvas>
+      <div class="pipeline-label">
+        <span>Medallion Architecture — real-time data pipeline</span>
+        <span class="pipeline-live"><span class="pipeline-live-dot"></span>live</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="hr"></div>
+
+<!-- ABOUT -->
+<div class="section-wrap" id="about">
+  <div class="section-head reveal">
+    <span class="section-eyebrow">About</span>
+    <h2 class="section-title">The engineer behind the data</h2>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>Most people don't think about the data pipeline until it fails. With 6+ years building the infrastructure that sits under analytics, ML models, and business decisions, my job is making sure it doesn't.</p>
+      <p>I specialize in high-volume, high-stakes environments — pharmacy claims at CVS Health, real-time fraud detection at Fiserv, and pharma commercial analytics at ZS Associates. The common thread: getting it right the first time, on systems where errors have real consequences.</p>
+      <p>I care about architectures that still make sense six months after I hand them off, data quality that downstream teams never have to question, and pipelines that run quietly in the background — the way good infrastructure should.</p>
+    </div>
+    <div class="about-highlights">
+      <div class="highlight-row">
+        <div class="highlight-num">40%</div>
+        <div class="highlight-desc">Faster reporting latency at CVS Health via Medallion Architecture</div>
+      </div>
+      <div class="highlight-row">
+        <div class="highlight-num">500K+</div>
+        <div class="highlight-desc">Dropped records prevented monthly with Bronze layer validation</div>
+      </div>
+      <div class="highlight-row">
+        <div class="highlight-num">60%</div>
+        <div class="highlight-desc">Fewer incident escalations at Fiserv via automated DQ checks</div>
+      </div>
+      <div class="highlight-row">
+        <div class="highlight-num">35%</div>
+        <div class="highlight-desc">Faster runtime after Informatica → dbt + Snowflake migration</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="hr"></div>
+
+<!-- STACK -->
+<div class="section-wrap" id="stack">
+  <div class="section-head reveal">
+    <span class="section-eyebrow">Stack</span>
+    <h2 class="section-title">Tools I work in most</h2>
+  </div>
+  <div class="reveal">
+    <div class="stack-category">
+      <div class="stack-cat-label">Languages</div>
+      <div class="stack-pills">
+        <div class="stack-pill">Python</div>
+        <div class="stack-pill">PySpark</div>
+        <div class="stack-pill">SQL</div>
+        <div class="stack-pill">Scala</div>
+      </div>
+    </div>
+    <div class="stack-category">
+      <div class="stack-cat-label">Platforms &amp; Cloud</div>
+      <div class="stack-pills">
+        <div class="stack-pill">Databricks</div>
+        <div class="stack-pill">Snowflake</div>
+        <div class="stack-pill">AWS</div>
+        <div class="stack-pill">Azure</div>
+        <div class="stack-pill">AWS EMR</div>
+        <div class="stack-pill">AWS Glue</div>
+        <div class="stack-pill">Athena</div>
+        <div class="stack-pill">Azure ADF</div>
+      </div>
+    </div>
+    <div class="stack-category">
+      <div class="stack-cat-label">Streaming &amp; Orchestration</div>
+      <div class="stack-pills">
+        <div class="stack-pill">Apache Kafka</div>
+        <div class="stack-pill">Airflow</div>
+        <div class="stack-pill">Spark Streaming</div>
+        <div class="stack-pill">dbt</div>
+      </div>
+    </div>
+    <div class="stack-category">
+      <div class="stack-cat-label">Governance &amp; Quality</div>
+      <div class="stack-pills">
+        <div class="stack-pill">Great Expectations</div>
+        <div class="stack-pill">Unity Catalog</div>
+        <div class="stack-pill">HIPAA</div>
+        <div class="stack-pill">PCI DSS</div>
+        <div class="stack-pill">RBAC</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="hr"></div>
+
+<!-- EXPERIENCE -->
+<div class="section-wrap" id="experience">
+  <div class="section-head reveal">
+    <span class="section-eyebrow">Experience</span>
+    <h2 class="section-title">6+ years in production</h2>
+  </div>
+  <div class="timeline reveal">
+    <div class="timeline-item">
+      <div>
+        <div class="timeline-company">CVS Health</div>
+        <div class="timeline-date">Aug 2025 – Present</div>
+        <span class="timeline-tag">Current</span>
+      </div>
+      <div>
+        <div class="timeline-role">Senior Data Engineer</div>
+        <ul class="timeline-bullets">
+          <li>Architecting PySpark-based ETL pipelines on Databricks processing 2M+ pharmacy claims daily using Medallion Architecture — 40% reduction in reporting latency, real-time analytics enabled for clinical teams.</li>
+          <li>Designing Airflow orchestration managing 20+ production DAGs across claims workflows with 99.9% uptime, with automated failure alerting and multi-team dependency management.</li>
+          <li>Built real-time Kafka consumer pipelines ingesting EDI 837/835 claims data via Spark Structured Streaming, with Bronze layer validation preventing 500K+ dropped records monthly.</li>
+          <li>Implemented Databricks Unity Catalog governance with field-level masking, RBAC, and audit logging ensuring HIPAA compliance across PHI pipelines for 50+ downstream consumers.</li>
+          <li>Established a Great Expectations data quality framework with automated validations for 15+ critical datasets and early schema drift detection.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div>
+        <div class="timeline-company">Fiserv</div>
+        <div class="timeline-date">Aug 2024 – Jul 2025</div>
+        <span class="timeline-tag">Fintech</span>
+      </div>
+      <div>
+        <div class="timeline-role">Data Engineer</div>
+        <ul class="timeline-bullets">
+          <li>Built Apache Kafka consumer pipelines with Spark Structured Streaming to process high-velocity payment events in real-time, enriching transactional metadata for fraud detection ML models.</li>
+          <li>Developed PySpark feature engineering pipelines on AWS EMR across 8+ transformation chains, improving fraud model accuracy by 15%.</li>
+          <li>Migrated legacy Informatica ETL to dbt and Snowflake — improved maintainability via version control and unit tests, reduced transformation runtime by 35%.</li>
+          <li>Built reconciliation pipelines using AWS Glue and Athena validating transaction consistency under PCI DSS compliance.</li>
+          <li>Implemented Great Expectations DQ checks with automated Slack alerting, cutting incident escalations by 60%.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div>
+        <div class="timeline-company">ZS Associates</div>
+        <div class="timeline-date">Jan 2022 – Aug 2023</div>
+        <span class="timeline-tag">Pharma</span>
+      </div>
+      <div>
+        <div class="timeline-role">Data Engineer · Hyderabad</div>
+        <ul class="timeline-bullets">
+          <li>Developed Airflow-orchestrated ETL pipelines consuming IQVIA and Symphony Health prescription datasets into Snowflake, maintaining 10+ production DAGs with 99.8% uptime.</li>
+          <li>Built PySpark transformations for pharmaceutical prescription fills, HCP prescribing patterns, and sales metrics from Hadoop/Hive data lakes.</li>
+          <li>Designed star schema dimensional models with SCD Type 2 enabling accurate historical analysis under HIPAA requirements.</li>
+          <li>Built feature pipelines delivering analytics-ready datasets for ML-based market share prediction.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div>
+        <div class="timeline-company">Deloitte</div>
+        <div class="timeline-date">Feb 2020 – Jan 2022</div>
+        <span class="timeline-tag">Consulting</span>
+      </div>
+      <div>
+        <div class="timeline-role">Data Engineer / Analyst · Hyderabad</div>
+        <ul class="timeline-bullets">
+          <li>Built Azure Data Factory ETL pipelines migrating on-premises data from 5+ systems (SQL Server, Oracle, SAP) to cloud — reduced ingestion runtime by 50%.</li>
+          <li>Developed semantic data models and Power BI dashboards for manufacturing and retail clients, reducing ad-hoc reporting requests by 45%.</li>
+          <li>Profiled source systems and implemented upstream validation rules preventing bad data propagation into reporting layers.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="hr"></div>
+
+<!-- CERTIFICATIONS -->
+<div class="section-wrap" id="certifications">
+  <div class="section-head reveal">
+    <span class="section-eyebrow">Certifications</span>
+    <h2 class="section-title">Credentials</h2>
+  </div>
+  <div class="certs-grid reveal">
+    <div class="cert-card">
+      <div class="cert-icon-box">☁️</div>
+      <div><div class="cert-name">AWS Certified Data Engineer</div><div class="cert-body">Amazon Web Services</div></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon-box">🔥</div>
+      <div><div class="cert-name">Databricks Certified</div><div class="cert-body">Databricks</div></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon-box">🤖</div>
+      <div><div class="cert-name">AI Foundations: Machine Learning</div><div class="cert-body">LinkedIn Learning</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="hr"></div>
+
+<!-- EDUCATION -->
+<div class="section-wrap" id="education">
+  <div class="section-head reveal">
+    <span class="section-eyebrow">Education</span>
+    <h2 class="section-title">Academic background</h2>
+  </div>
+  <div class="edu-grid reveal">
+    <div class="edu-card">
+      <div class="edu-degree">M.S. — Information Technology Project Management</div>
+      <div class="edu-school">Concordia University-St. Paul</div>
+      <div class="edu-years">Sep 2023 – Dec 2024</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">B.Tech — Electrical, Electronics &amp; Communications Engineering</div>
+      <div class="edu-school">JNTUH Hyderabad</div>
+      <div class="edu-years">Jun 2017 – Jul 2020</div>
+    </div>
+  </div>
+</div>
+
+<div class="hr"></div>
+
+<!-- CONTACT -->
+<div class="section-wrap" id="contact">
+  <div class="section-head reveal">
+    <span class="section-eyebrow">Contact</span>
+    <h2 class="section-title">Let's build something reliable</h2>
+  </div>
+  <div class="contact-grid reveal">
+    <div>
+      <p class="contact-intro">Open to Senior Data Engineer roles — especially anything touching healthcare, AI/ML infrastructure, or real-time systems. Based in Minneapolis, MN.</p>
+      <div class="contact-links">
+        <a href="mailto:Shivabdata08@gmail.com" class="contact-link">
+          <span class="contact-link-label">Email</span>Shivabdata08@gmail.com
+        </a>
+        <a href="tel:+17632883100" class="contact-link">
+          <span class="contact-link-label">Phone</span>+1 (763) 288-3100
+        </a>
+        <a href="https://www.linkedin.com/in/shivab-012a372b9" target="_blank" class="contact-link">
+          <span class="contact-link-label">LinkedIn</span>linkedin.com/in/shivab-012a372b9
+        </a>
+      </div>
+    </div>
+    <div class="open-card">
+      <div class="open-avail"><div class="open-dot"></div><div class="open-avail-text">Available now</div></div>
+      <div class="open-title">Looking for my next challenge</div>
+      <div class="open-desc">Particularly interested in roles where data quality, HIPAA/PCI compliance, and ML infrastructure intersect. If you're hiring for that — let's talk.</div>
+      <a href="mailto:Shivabdata08@gmail.com" class="open-cta">Send a message →</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-text">© 2026 Shiva Boddu · Senior Data Engineer</div>
+  <div class="footer-text">Minneapolis, MN</div>
+</footer>
+
+<script>
+(function() {
+  const canvas = document.getElementById('pipelineCanvas');
+  const wrap = canvas.parentElement;
+
+  function resize() {
+    canvas.width = wrap.clientWidth * window.devicePixelRatio;
+    canvas.height = (wrap.clientHeight - 32) * window.devicePixelRatio;
+    canvas.style.width = wrap.clientWidth + 'px';
+    canvas.style.height = (wrap.clientHeight - 32) + 'px';
+  }
+  resize();
+  window.addEventListener('resize', () => { resize(); });
+
+  const ctx = canvas.getContext('2d');
+
+  // Colors matching the light theme
+  const C = {
+    bg: '#ffffff',
+    rule: '#e0ddd6',
+    ink: '#111110',
+    ink3: '#7a7870',
+    ink4: '#b0ada4',
+    bronze: '#b45309',
+    bronzeBg: '#fef3c7',
+    silver: '#475569',
+    silverBg: '#f1f5f9',
+    gold: '#854d0e',
+    goldBg: '#fefce8',
+    kafka: '#1e40af',
+    kafkaBg: '#eff6ff',
+    spark: '#9333ea',
+    sparkBg: '#faf5ff',
+    airflow: '#0f766e',
+    airflowBg: '#f0fdfa',
+    particle: '#111110',
+    particleGood: '#2d7a3a',
+    particleBad: '#dc2626',
+  };
+
+  // Pipeline nodes layout
+  // Will be computed in draw based on canvas size
+  let nodes = [];
+  let particles = [];
+  let t = 0;
+
+  function buildNodes(W, H) {
+    const dpr = window.devicePixelRatio;
+    const w = W / dpr;
+    const h = H / dpr;
+    const pad = 28;
+    const nodeW = 88;
+    const nodeH = 44;
+    const cols = 5;
+    const colW = (w - pad * 2) / cols;
+
+    function cx(col) { return (pad + colW * col + colW / 2) * dpr; }
+    function cy(row, total) {
+      const rowH = (h - pad * 2) / (total + 1);
+      return (pad + rowH * row) * dpr;
+    }
+    const nW = nodeW * dpr;
+    const nH = nodeH * dpr;
+
+    nodes = [
+      // Sources (col 0)
+      { id: 'kafka',  x: cx(0), y: cy(1, 3), w: nW, h: nH, label: 'Kafka', sub: 'Event Stream',  color: C.kafka,   bg: C.kafkaBg,   out: ['bronze'] },
+      { id: 'edi',    x: cx(0), y: cy(2, 3), w: nW, h: nH, label: 'EDI 837', sub: 'Claims Feed', color: C.kafka,   bg: C.kafkaBg,   out: ['bronze'] },
+      { id: 'iqvia',  x: cx(0), y: cy(3, 3), w: nW, h: nH, label: 'IQVIA',   sub: 'Rx Data',    color: C.kafka,   bg: C.kafkaBg,   out: ['bronze'] },
+      // Bronze (col 1)
+      { id: 'bronze', x: cx(1), y: cy(2, 3), w: nW, h: nH, label: 'Bronze',  sub: 'Raw Ingest',  color: C.bronze,  bg: C.bronzeBg,  out: ['spark', 'dq'] },
+      // Processing (col 2)
+      { id: 'spark',  x: cx(2), y: cy(1, 3), w: nW, h: nH, label: 'PySpark', sub: 'Transform',   color: C.spark,   bg: C.sparkBg,   out: ['silver'] },
+      { id: 'dq',     x: cx(2), y: cy(3, 3), w: nW, h: nH, label: 'DQ Check', sub: 'Validation', color: C.airflow, bg: C.airflowBg, out: ['silver'] },
+      // Silver (col 3)
+      { id: 'silver', x: cx(3), y: cy(2, 3), w: nW, h: nH, label: 'Silver',  sub: 'Cleaned',     color: C.silver,  bg: C.silverBg,  out: ['airflow'] },
+      // Gold (col 4)
+      { id: 'airflow',x: cx(4), y: cy(1, 3), w: nW, h: nH, label: 'Gold',    sub: 'Analytics',   color: C.gold,    bg: C.goldBg,    out: [] },
+      { id: 'ml',     x: cx(4), y: cy(3, 3), w: nW, h: nH, label: 'ML Feed', sub: 'Features',    color: C.gold,    bg: C.goldBg,    out: [] },
+    ];
+
+    // Rebuild paths
+    nodes.forEach(n => {
+      n.outNodes = n.out.map(id => nodes.find(x => x.id === id)).filter(Boolean);
+    });
+  }
+
+  function getNode(id) { return nodes.find(n => n.id === id); }
+
+  function spawnParticle() {
+    const sources = ['kafka', 'edi', 'iqvia'];
+    const src = sources[Math.floor(Math.random() * sources.length)];
+    const n = getNode(src);
+    if (!n) return;
+    const isBad = Math.random() < 0.08;
+    particles.push({
+      path: buildPath(src),
+      progress: 0,
+      speed: 0.004 + Math.random() * 0.003,
+      bad: isBad,
+      size: (isBad ? 4 : 3) * window.devicePixelRatio,
+      alpha: 1,
+      dying: false,
+    });
+  }
+
+  function buildPath(startId) {
+    const path = [startId];
+    let cur = startId;
+    for (let i = 0; i < 10; i++) {
+      const n = getNode(cur);
+      if (!n || n.outNodes.length === 0) break;
+      const next = n.outNodes[Math.floor(Math.random() * n.outNodes.length)];
+      path.push(next.id);
+      cur = next.id;
+    }
+    return path;
+  }
+
+  function getPathPoint(path, progress) {
+    if (path.length < 2) {
+      const n = getNode(path[0]);
+      return n ? { x: n.x, y: n.y } : { x: 0, y: 0 };
+    }
+    const segCount = path.length - 1;
+    const raw = progress * segCount;
+    const seg = Math.min(Math.floor(raw), segCount - 1);
+    const t = raw - seg;
+    const a = getNode(path[seg]);
+    const b = getNode(path[seg + 1]);
+    if (!a || !b) return { x: 0, y: 0 };
+    return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+  }
+
+  function drawNode(n, pulse) {
+    const dpr = window.devicePixelRatio;
+    const r = 5 * dpr;
+    const x = n.x - n.w / 2;
+    const y = n.y - n.h / 2;
+
+    // Pulse ring for active nodes
+    if (pulse > 0) {
+      ctx.save();
+      ctx.globalAlpha = pulse * 0.18;
+      ctx.strokeStyle = n.color;
+      ctx.lineWidth = 2 * dpr;
+      const expand = pulse * 10 * dpr;
+      roundRect(ctx, x - expand, y - expand, n.w + expand * 2, n.h + expand * 2, r + expand);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Card background
+    ctx.save();
+    ctx.fillStyle = n.bg;
+    roundRect(ctx, x, y, n.w, n.h, r);
+    ctx.fill();
+
+    // Border
+    ctx.strokeStyle = n.color + '44';
+    ctx.lineWidth = 1.2 * dpr;
+    roundRect(ctx, x, y, n.w, n.h, r);
+    ctx.stroke();
+    ctx.restore();
+
+    // Label
+    ctx.save();
+    ctx.fillStyle = n.color;
+    ctx.font = `${500} ${10 * dpr}px Inter, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(n.label, n.x, n.y - 6 * dpr);
+
+    ctx.fillStyle = n.color + 'aa';
+    ctx.font = `${8.5 * dpr}px Inter, sans-serif`;
+    ctx.fillText(n.sub, n.x, n.y + 7 * dpr);
+    ctx.restore();
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+    ctx.lineTo(x + r, y + h);
+    ctx.arcTo(x, y + h, x, y + h - r, r);
+    ctx.lineTo(x, y + r);
+    ctx.arcTo(x, y, x + r, y, r);
+    ctx.closePath();
+  }
+
+  function drawEdge(a, b, flow) {
+    const dpr = window.devicePixelRatio;
+    ctx.save();
+    ctx.strokeStyle = C.rule;
+    ctx.lineWidth = 1.5 * dpr;
+    ctx.setLineDash([4 * dpr, 6 * dpr]);
+    ctx.lineDashOffset = -t * 30;
+    ctx.globalAlpha = 0.7;
+    ctx.beginPath();
+    const mx = (a.x + b.x) / 2;
+    ctx.moveTo(a.x, a.y);
+    ctx.bezierCurveTo(mx, a.y, mx, b.y, b.x, b.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Node pulse state
+  const nodePulse = {};
+
+  let lastSpawn = 0;
+  function animate(ts) {
+    const dpr = window.devicePixelRatio;
+    t = ts / 1000;
+
+    if (ts - lastSpawn > 420) {
+      spawnParticle();
+      lastSpawn = ts;
+    }
+
+    buildNodes(canvas.width, canvas.height);
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Background
+    ctx.fillStyle = C.bg;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Edges
+    nodes.forEach(n => {
+      n.outNodes.forEach(m => drawEdge(n, m));
+    });
+
+    // Decay pulses
+    Object.keys(nodePulse).forEach(k => {
+      nodePulse[k] = Math.max(0, nodePulse[k] - 0.03);
+    });
+
+    // Nodes
+    nodes.forEach(n => drawNode(n, nodePulse[n.id] || 0));
+
+    // Particles
+    particles.forEach((p, i) => {
+      if (p.dying) {
+        p.alpha -= 0.06;
+        if (p.alpha <= 0) { particles.splice(i, 1); }
+        return;
+      }
+      p.progress += p.speed;
+      if (p.progress >= 1) {
+        p.dying = true;
+        // Pulse the last node
+        const lastId = p.path[p.path.length - 1];
+        if (lastId) nodePulse[lastId] = 1;
+      }
+      const pos = getPathPoint(p.path, Math.min(p.progress, 1));
+
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = p.bad ? C.particleBad : C.particleGood;
+      ctx.fill();
+
+      // Trail
+      if (p.progress > 0.02) {
+        const prev = getPathPoint(p.path, Math.max(0, p.progress - 0.04));
+        ctx.beginPath();
+        ctx.moveTo(prev.x, prev.y);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.strokeStyle = p.bad ? C.particleBad + '55' : C.particleGood + '55';
+        ctx.lineWidth = p.size * 0.8;
+        ctx.stroke();
+      }
+      ctx.restore();
+    });
+
+    // Counter overlay top-right
+    ctx.save();
+    const goodCount = particles.filter(p => !p.bad && !p.dying).length;
+    ctx.font = `${8.5 * dpr}px JetBrains Mono, monospace`;
+    ctx.fillStyle = C.ink4;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'top';
+    ctx.fillText(`${goodCount} records in flight`, canvas.width - 12 * dpr, 10 * dpr);
+    ctx.restore();
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+})();
+
+// Scroll reveal
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
